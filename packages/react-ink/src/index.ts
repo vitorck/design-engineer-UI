@@ -47,6 +47,10 @@ export type {
   ThreadHistoryAdapter,
   FeedbackAdapter,
   SuggestionAdapter,
+  // Checklist types
+  ChecklistItemData,
+  ChecklistItemStatus,
+  ChecklistData,
   // Other
   Unsubscribe,
 } from "@assistant-ui/core";
@@ -114,6 +118,19 @@ export * as ChainOfThoughtPrimitive from "./primitives/chainOfThought";
 export * as SuggestionPrimitive from "./primitives/suggestion";
 export * as ToolCallPrimitive from "./primitives/toolCall";
 export * as ErrorPrimitive from "./primitives/error";
+export * as ChecklistPrimitive from "./primitives/checklist";
+export {
+  LiveChecklist,
+  type LiveChecklistProps,
+} from "./primitives/checklist/LiveChecklist";
+export {
+  ToolActivityChecklist,
+  type ToolActivityChecklistProps,
+} from "./primitives/checklist/ToolActivityChecklist";
+export {
+  DataChecklist,
+  ChecklistDataUI,
+} from "./primitives/checklist/DataChecklist";
 
 // Re-export shared providers from core/react
 export {
@@ -124,6 +141,13 @@ export {
   TextMessagePartProvider,
   ChainOfThoughtPartByIndexProvider,
   SuggestionByIndexProvider,
+} from "@assistant-ui/core/react";
+
+// Checklist hook and utilities from core/react
+export {
+  useToolActivityChecklist,
+  mapToolCallToChecklistItem,
+  type UseToolActivityChecklistOptions,
 } from "@assistant-ui/core/react";
 
 // Model context, tools & clients
