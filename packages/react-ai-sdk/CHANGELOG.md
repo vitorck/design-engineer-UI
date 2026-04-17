@@ -1,5 +1,14 @@
 # @assistant-ui/react-ai-sdk
 
+## 1.3.20
+
+### Patch Changes
+
+- 435cfa0: fix: request body `id` in `useChatRuntime` is now the real thread id instead of the literal `"DEFAULT_THREAD_ID"`. `AssistantChatTransport` was resolving `remoteId` from the inner `ExternalStoreThreadListRuntimeCore` (which only echoes its default id); it now uses the outer `RemoteThreadListRuntimeCore` that actually calls the adapter.
+- Updated dependencies [d53ff4f]
+- Updated dependencies [17958c9]
+  - @assistant-ui/core@0.1.15
+
 ## 1.3.19
 
 ### Patch Changes
