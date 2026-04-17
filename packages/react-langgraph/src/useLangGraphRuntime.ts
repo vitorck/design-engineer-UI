@@ -26,6 +26,7 @@ import {
 } from "@assistant-ui/core";
 import {
   type ToolExecutionStatus,
+  type DataMessagePartComponent,
   useCloudThreadListAdapter,
   useRemoteThreadListRuntime,
   useExternalMessageConverter,
@@ -272,6 +273,19 @@ export type UseLangGraphRuntimeOptions = {
         onCustomEvent?: OnCustomEventCallback;
       }
     | undefined;
+  /**
+   * Register data renderers for Generative UI components.
+   *
+   * `renderers` maps a `ui_message` name to a static component.
+   * `fallback` handles any name without a static match — use this for
+   * dynamic loading (e.g. LangSmith's `LoadExternalComponent`).
+   */
+  uiComponents?:
+    | {
+        fallback?: DataMessagePartComponent;
+        renderers?: Record<string, DataMessagePartComponent>;
+      }
+    | undefined;
   cloud?: AssistantCloud | undefined;
   /**
    * A `RemoteThreadListAdapter` to use instead of the cloud adapter. Provide
@@ -328,9 +342,29 @@ const useLangGraphRuntimeImpl = ({
   getCheckpointId,
   eventHandlers,
   uiStateKey,
+  uiComponents,
 }: UseLangGraphRuntimeOptions) => {
   // biome-ignore lint/correctness/useHookAtTopLevel: intentional conditional/nested hook usage
   const aui = useAui();
+
+  const uiFallback = uiComponents?.fallback;
+  const uiRenderers = uiComponents?.renderers;
+  useEffect(() => {
+    const cleanups: (() => void)[] = [];
+    if (uiFallback) {
+      cleanups.push(aui.dataRenderers().setFallbackDataUI(uiFallback));
+    }
+    if (uiRenderers) {
+      for (const [name, component] of Object.entries(uiRenderers)) {
+        if (component) {
+          cleanups.push(aui.dataRenderers().setDataUI(name, component));
+        }
+      }
+    }
+    return () => {
+      for (const cleanup of cleanups) cleanup();
+    };
+  }, [aui, uiFallback, uiRenderers]);
   const {
     interrupt,
     setInterrupt,
